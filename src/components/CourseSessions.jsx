@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react';
 
 function CourseSessions() {
     const [userRole, setUserRole] = useState('admin');
@@ -76,29 +76,30 @@ function CourseSessions() {
 
     return (
         <div className='space-y-6 p-4 md:p-6 max-w-7xl mx-auto w-full box-border'>
-            <div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-950 p-5 md:p-6 rounded-3xl border border-slate-800 shadow-xl shadow-slate-950/20 w-full'>
+            <div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#dbe8d8] p-5 md:p-6 rounded-3xl border border-[#01949a]/20 shadow-lg shadow-[#01949a]/10 w-full'>
                 <div>
-                    <h2 className='text-xl md:text-2xl font-black text-white tracking-tight'>Course Sessions</h2>
-                    <p className='text-xs md:text-sm text-slate-400 mt-1 font-medium'>Schedule, monitor and manage daily live classes and upcoming lectures</p>
+                    <h2 className='text-xl md:text-2xl font-black text-slate-900 tracking-tight'>Course Sessions</h2>
+                    <p className='text-xs md:text-sm text-slate-600 mt-1 font-medium'>Schedule, monitor and manage daily live classes and upcoming lectures</p>
                 </div>
 
                 {canManage && (
                     <button 
+                        type='button'
                         onClick={() => setShowForm(!showForm)}
                         className={`w-full sm:w-auto px-5 py-3 text-xs font-bold rounded-2xl transition-all duration-200 shadow-lg flex items-center justify-center gap-2 cursor-pointer shrink-0 ${
                             showForm
                                 ? "bg-rose-500 text-white hover:bg-rose-600 shadow-rose-600/10"
-                                : "bg-sky-600 text-white hover:bg-sky-700 shadow-sky-600/20"
+                                : "bg-[#01949a] text-white hover:bg-[#017a7f] shadow-[#01949a]/30"
                         }`}
                     >
-                        {showForm ? '✖ Cancel' : '+ Add Session'}
+                        {showForm ? '✕ Cancel' : '+ Add Session'}
                     </button>
                 )}
             </div>
 
             {showForm && canManage && (
-                <form onSubmit={handleAddSession} className='bg-white p-5 md:p-6 rounded-3xl border border-slate-200 space-y-5 shadow-xl shadow-slate-100/50 w-full'>
-                    <div className='border-b border-slate-100 pb-3'>
+                <form onSubmit={handleAddSession} className='bg-white p-5 md:p-6 rounded-3xl border border-[#01949a]/20 space-y-5 shadow-xl shadow-[#01949a]/5 w-full'>
+                    <div className='border-b border-[#dbe8d8] pb-3'>
                         <h3 className='text-base md:text-lg font-black text-slate-800'>Schedule New Session</h3>
                         <p className='text-xs text-slate-400'>Enter class time, subject, and batch details.</p>
                     </div>
@@ -110,7 +111,7 @@ function CourseSessions() {
                                 type='time'
                                 value={newTime}
                                 onChange={(e) => setNewTime(e.target.value)}
-                                className='w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition-all'
+                                className='w-full px-4 py-3 bg-[#dbe8d8]/25 border border-slate-200 rounded-2xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#01949a]/20 focus:border-[#01949a] focus:bg-white transition-all'
                                 required
                             />
                         </div>
@@ -122,7 +123,7 @@ function CourseSessions() {
                                 placeholder='e.g., Maths'
                                 value={newSubject}
                                 onChange={(e) => setNewSubject(e.target.value)}
-                                className='w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition-all placeholder:text-slate-400'
+                                className='w-full px-4 py-3 bg-[#dbe8d8]/25 border border-slate-200 rounded-2xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#01949a]/20 focus:border-[#01949a] focus:bg-white transition-all placeholder:text-slate-400'
                                 required
                             />
                         </div>
@@ -134,7 +135,7 @@ function CourseSessions() {
                                 placeholder='e.g., Class 10'
                                 value={newClass}
                                 onChange={(e) => setNewClass(e.target.value)}
-                                className='w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition-all placeholder:text-slate-400'
+                                className='w-full px-4 py-3 bg-[#dbe8d8]/25 border border-slate-200 rounded-2xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#01949a]/20 focus:border-[#01949a] focus:bg-white transition-all placeholder:text-slate-400'
                                 required
                             />
                         </div>
@@ -144,7 +145,7 @@ function CourseSessions() {
                             <select
                                 value={newStatus}
                                 onChange={(e) => setNewStatus(e.target.value)}
-                                className='w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition-all'
+                                className='w-full px-4 py-3 bg-[#dbe8d8]/25 border border-slate-200 rounded-2xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#01949a]/20 focus:border-[#01949a] focus:bg-white transition-all'
                             >
                                 <option value="Up Next">Up Next</option>
                                 <option value="Live">Live</option>
@@ -162,7 +163,7 @@ function CourseSessions() {
                         </button>
                         <button 
                             type='submit'
-                            className='w-full sm:w-auto px-6 py-3 bg-sky-600 text-white text-xs font-bold rounded-2xl hover:bg-sky-700 transition shadow-md shadow-sky-600/10 uppercase tracking-wider cursor-pointer'
+                            className='w-full sm:w-auto px-6 py-3 bg-[#01949a] text-white text-xs font-bold rounded-2xl hover:bg-[#017a7f] transition shadow-md shadow-[#01949a]/20 uppercase tracking-wider cursor-pointer'
                         >
                             Save Session Details
                         </button>
@@ -172,7 +173,7 @@ function CourseSessions() {
 
             <div className='space-y-4 w-full'>
                 {sessions.length === 0 ? (
-                    <div className='text-center py-16 bg-white rounded-3xl border border-dashed border-slate-200'>
+                    <div className='text-center py-16 bg-white rounded-3xl border border-dashed border-[#01949a]/30'>
                         <p className='text-sm text-slate-400 font-medium'>No Sessions scheduled yet.</p>
                     </div>
                 ) : (
@@ -180,23 +181,25 @@ function CourseSessions() {
                         {sessions.map((session) => (
                             <div 
                                 key={session.id} 
-                                className='bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 group hover:shadow-md hover:shadow-slate-100/80 hover:border-slate-200/60 transition-all duration-200'
+                                className='bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 group hover:shadow-md hover:shadow-[#01949a]/10 hover:border-[#01949a]/40 transition-all duration-200'
                             >
                                 <div className='flex items-center gap-3.5 sm:gap-4'>
                                     <div className={`w-11 h-11 rounded-2xl flex items-center justify-center text-lg shrink-0 ${
-                                        session.status === 'Live' ? 'bg-sky-50 text-sky-600' : 'bg-slate-50 text-slate-500'
+                                        session.status === 'Live' ? 'bg-[#dbe8d8] text-[#01949a]' : 'bg-[#dbe8d8]/50 text-slate-600'
                                     }`}>
                                         ⏰
                                     </div>
 
                                     <div>
                                         <div className='flex flex-wrap items-center gap-2'>
-                                            <span className='font-bold text-slate-800 text-base tracking-tight'>{session.subject}</span>
-                                            <span className='text-[10px] font-bold text-sky-700 bg-sky-50/70 border border-sky-100 px-2 py-0.5 rounded-md'>
+                                            <span className='font-bold text-slate-800 text-base tracking-tight group-hover:text-[#01949a] transition-colors'>
+                                                {session.subject}
+                                            </span>
+                                            <span className='text-[10px] font-bold text-[#01949a] bg-[#dbe8d8]/70 border border-[#01949a]/20 px-2 py-0.5 rounded-md'>
                                                 {session.className}
                                             </span>
                                         </div>
-                                        <p className='text-xs text-slate-400 font-medium mt-0.5'>Scheduled Time: {session.time}</p>
+                                        <p className='text-xs text-slate-500 font-medium mt-0.5'>Scheduled Time: {session.time}</p>
                                     </div>
                                 </div>
 
@@ -210,8 +213,8 @@ function CourseSessions() {
                                             canManage ? 'cursor-pointer' : 'cursor-default'
                                         } ${
                                             session.status === 'Live'
-                                                ? 'bg-sky-500 text-white border-sky-500 shadow-sm'
-                                                : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200/70'
+                                                ? 'bg-[#01949a] text-white border-[#01949a] shadow-sm shadow-[#01949a]/20'
+                                                : 'bg-[#dbe8d8]/60 text-[#01949a] border-[#01949a]/20 hover:bg-[#dbe8d8]'
                                         }`}
                                     >
                                         {session.status}
@@ -219,6 +222,7 @@ function CourseSessions() {
                                     
                                     {canManage && (
                                         <button 
+                                            type='button'
                                             onClick={() => handleDeleteSession(session.id)}
                                             title="Delete Session"
                                             className='p-2 rounded-xl text-rose-500 hover:bg-rose-50 transition-all duration-200 cursor-pointer sm:opacity-0 sm:group-hover:opacity-100'
@@ -233,7 +237,7 @@ function CourseSessions() {
                 )}
             </div>
         </div>
-    )
+    );
 }
 
 export default CourseSessions;

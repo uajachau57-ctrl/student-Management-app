@@ -5,6 +5,7 @@ function TeacherForm() {
   const navigate = useNavigate();
   const { id } = useParams(); 
   const [userRole, setUserRole] = useState('admin');
+  const [error, setError] = useState('');
   
   const [formData, setFormData] = useState({
     firstName: "",
@@ -70,7 +71,13 @@ function TeacherForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setError('');
     if (userRole === 'teacher') return;
+
+    if (formData.phone.length !== 10) {
+      setError('Contact Number બરાબર 10 આંકડાનો હોવો જોઈએ.');
+      return;
+    }
 
     const saved = localStorage.getItem('school_teachers');
     let list = saved ? JSON.parse(saved) : [];
@@ -86,7 +93,7 @@ function TeacherForm() {
 
     const teacherData = {
       ...formData,
-      name: `${formData.firstName} ${formData.lastName}`.trim(),
+      name: `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim(),
       address: fullAddress
     };
 
@@ -128,6 +135,12 @@ function TeacherForm() {
           </button>
         </div>
 
+        {error && (
+          <p className='text-red-600 bg-red-50 border border-red-200 px-4 py-3 rounded-xl text-sm font-semibold mb-5'>
+            {error}
+          </p>
+        )}
+
         <form onSubmit={handleSubmit} className='space-y-5 md:space-y-6 w-full'>
           <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6'>
           
@@ -139,7 +152,15 @@ function TeacherForm() {
                 type='text' 
                 required 
                 value={formData.firstName} 
-                onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const isValidName = val
+                    .split('')
+                    .every((ch) => (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === ' ');
+                  if (isValidName) {
+                    setFormData({ ...formData, firstName: val });
+                  }
+                }}
                 placeholder='Enter first name'
                 className='w-full px-4 py-3 sm:py-3.5 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition-all placeholder:text-slate-400'
               />
@@ -153,7 +174,15 @@ function TeacherForm() {
                 type='text' 
                 required 
                 value={formData.lastName} 
-                onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const isValidName = val
+                    .split('')
+                    .every((ch) => (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === ' ');
+                  if (isValidName) {
+                    setFormData({ ...formData, lastName: val });
+                  }
+                }}
                 placeholder='Enter last name'
                 className='w-full px-4 py-3 sm:py-3.5 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition-all placeholder:text-slate-400'
               />
@@ -241,8 +270,14 @@ function TeacherForm() {
                 type='tel' 
                 required 
                 value={formData.phone} 
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                placeholder='+91 98765 43210'
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const isValidPhone = val.length <= 10 && val.split('').every((ch) => ch >= '0' && ch <= '9');
+                  if (isValidPhone) {
+                    setFormData({ ...formData, phone: val });
+                  }
+                }}
+                placeholder='9876543210'
                 className='w-full px-4 py-3 sm:py-3.5 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition-all placeholder:text-slate-400'
               />
             </div>

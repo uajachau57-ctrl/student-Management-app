@@ -5,21 +5,22 @@ function StudentForm() {
   const navigate = useNavigate();
   const { id } = useParams(); 
   const [userRole, setUserRole] = useState('admin');
+  const [error, setError] = useState('');
   
   const [formData, setFormData] = useState({
-   firstName: "",
-   lastName: "",
-   gender: "",
-   birthday: "",
-   parentFirstName: "",
-   parentLastName: "",
-   phone: "",
-   address: "",
-   email: "",
-   password: "",
-   currentClass: "",
-   rollNo: "",
-   attendance: ""
+    firstName: "",
+    lastName: "",
+    gender: "",
+    birthday: "",
+    parentFirstName: "",
+    parentLastName: "",
+    phone: "",
+    address: "",
+    email: "",
+    password: "",
+    currentClass: "",
+    rollNo: "",
+    attendance: ""
   });
 
   useEffect(() => {
@@ -39,7 +40,7 @@ function StudentForm() {
           const nameParts = currentStudent.name ? currentStudent.name.split(' ') : [];
           setFormData({
             firstName: currentStudent.firstName || nameParts[0] || "",
-            lastName: currentStudent.lastName || nameParts.slice(1).join('') || "",
+            lastName: currentStudent.lastName || nameParts.slice(1).join(' ') || "",
             gender: currentStudent.gender || "",
             birthday: currentStudent.birthday || "",
             parentFirstName: currentStudent.parentFirstName || "", 
@@ -59,15 +60,21 @@ function StudentForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setError('');
     if (userRole !== 'admin' && userRole !== 'teacher') return;
+
+    if (formData.phone.length !== 10) {
+      setError('Phone Number બરાબર 10 આંકડાનો હોવો જોઈએ.');
+      return;
+    }
 
     const saved = localStorage.getItem('school_students');
     let list = saved ? JSON.parse(saved) : [];
 
     const studentData = {
       ...formData,
-      name: `${formData.firstName} ${formData.lastName}`.trim(),
-      parentName: `${formData.parentFirstName} ${formData.parentLastName}`.trim(),
+      name: `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim(),
+      parentName: `${formData.parentFirstName.trim()} ${formData.parentLastName.trim()}`.trim(),
       class: formData.currentClass,
       roll: formData.rollNo
     };
@@ -110,6 +117,12 @@ function StudentForm() {
           </button>
         </div>
 
+        {error && (
+          <p className='text-red-600 bg-red-50 border border-red-200 px-4 py-3 rounded-xl text-sm font-semibold mb-5'>
+            {error}
+          </p>
+        )}
+
         <form onSubmit={handleSubmit} className='space-y-5 md:space-y-6 w-full'>
           <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6'>
             <div className='space-y-2'>
@@ -120,7 +133,15 @@ function StudentForm() {
                 type='text' 
                 required 
                 value={formData.firstName} 
-                onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const isValidName = val
+                    .split('')
+                    .every((ch) => (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === ' ');
+                  if (isValidName) {
+                    setFormData({ ...formData, firstName: val });
+                  }
+                }}
                 placeholder='Enter first name'
                 className='w-full px-4 py-3 sm:py-3.5 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition-all placeholder:text-slate-400'
               />
@@ -134,7 +155,15 @@ function StudentForm() {
                 type='text'
                 required
                 value={formData.lastName}
-                onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const isValidName = val
+                    .split('')
+                    .every((ch) => (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === ' ');
+                  if (isValidName) {
+                    setFormData({ ...formData, lastName: val });
+                  }
+                }}
                 placeholder='Enter last name'
                 className='w-full px-4 py-3 sm:py-3.5 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition-all placeholder:text-slate-400'
               />
@@ -206,7 +235,15 @@ function StudentForm() {
                 type='text' 
                 required 
                 value={formData.parentFirstName} 
-                onChange={(e) => setFormData({ ...formData, parentFirstName: e.target.value })}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const isValidName = val
+                    .split('')
+                    .every((ch) => (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === ' ');
+                  if (isValidName) {
+                    setFormData({ ...formData, parentFirstName: val });
+                  }
+                }}
                 placeholder='Enter parent first name'
                 className='w-full px-4 py-3 sm:py-3.5 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition-all placeholder:text-slate-400'
               />
@@ -220,7 +257,15 @@ function StudentForm() {
                 type='text' 
                 required 
                 value={formData.parentLastName} 
-                onChange={(e) => setFormData({ ...formData, parentLastName: e.target.value })}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const isValidName = val
+                    .split('')
+                    .every((ch) => (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === ' ');
+                  if (isValidName) {
+                    setFormData({ ...formData, parentLastName: val });
+                  }
+                }}
                 placeholder='Enter parent last name'
                 className='w-full px-4 py-3 sm:py-3.5 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition-all placeholder:text-slate-400'
               />
@@ -234,7 +279,13 @@ function StudentForm() {
                 type='tel' 
                 required 
                 value={formData.phone} 
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const isValidPhone = val.length <= 10 && val.split('').every((ch) => ch >= '0' && ch <= '9');
+                  if (isValidPhone) {
+                    setFormData({ ...formData, phone: val });
+                  }
+                }}
                 placeholder='e.g. 9876543210'
                 className='w-full px-4 py-3 sm:py-3.5 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition-all placeholder:text-slate-400'
               />
@@ -296,8 +347,6 @@ function StudentForm() {
               />
             </div>
 
-          
-
             <div className='space-y-2'>
               <label className='block text-[11px] font-extrabold text-slate-500 uppercase tracking-wider pl-1'>
                 Attendance (%) *
@@ -340,7 +389,7 @@ function StudentForm() {
               type='submit'
               className='w-full sm:w-auto sm:min-w-200px py-3.5 px-8 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-2xl text-xs uppercase tracking-widest shadow-lg shadow-sky-600/20 active:scale-[0.99] transition-all cursor-pointer'
             >
-               {id ? '⚡ Save Changes' : '✨ Add Student'}
+              {id ? '⚡ Save Changes' : '✨ Add Student'}
             </button>
           </div>
         </form>

@@ -5,7 +5,6 @@ import Header from './Header';
 import Dashboard from './Dashboard';
 import StudentList from './StudentList';
 import StudentForm from './StudentForm';
-import Classes from './Classes';
 import CourseSessions from './CourseSessions';
 import Examinations from './Examinations';
 import Settings from './Settings';
@@ -14,6 +13,7 @@ import TeacherList from './TeacherList';
 import TeacherForm from './TeacherForm';
 import UploadMaterial from './UploadMaterial';
 import ShowMaterial from './ShowMaterial';
+import Timetable from './Timetable';
 
 function Layout() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -62,7 +62,7 @@ function Layout() {
               <Route path="studentForm/edit/:id" element={<StudentForm />} />
               <Route path="studentList" element={<StudentList searchQuery={searchQuery} />} />
               
-              <Route path="classes" element={<Classes searchQuery={searchQuery} />} />
+              <Route path="Timetable" element={<Timetable />} />
               <Route path="sessions" element={<CourseSessions />} />
               <Route path="uploadMaterial" element={<UploadMaterial />} />
               <Route path="showMaterial" element={<ShowMaterial />} />
